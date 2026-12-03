@@ -55,6 +55,16 @@ function applyNames() {
 }
 
 /* ===== Questionnaire ===== */
+function isAuthorizedOwnerName(name) {
+  const normalized = name.toLowerCase().trim().replace(/[^a-z\s]/g, " ").replace(/\s+/g, " ");
+  const words = normalized.split(" ").filter(Boolean);
+
+  return normalized.includes("jhanna del rosario") ||
+    words.includes("jhanna") ||
+    words.includes("jha") ||
+    words.includes("shantal");
+}
+
 function renderQuestion(back = false) {
   const q = QUESTIONS[state.step];
   const body = $("#qBody");
@@ -108,12 +118,24 @@ function saveCurrent() {
     $("#field").focus({ preventScroll: true });
     return false;
   }
+  if (state.step === 0 && !isAuthorizedOwnerName(v)) {
+    showError("Sorry, that name isn't authorized. Please leave a nice message instead. 💌");
+    $("#field").focus({ preventScroll: true });
+    return false;
+  }
   state.answers[q.key] = v;
   return true;
 }
 
 function nextStep() {
   if (!saveCurrent()) return;
+
+  if (state.step === 0 && !isAuthorizedOwnerName(state.answers.name)) {
+    showError("you are not jhanna. who are you to enter this place without the permission of the owner of the website");
+    $("#field").focus({ preventScroll: true });
+    return;
+  }
+
   if (state.step < QUESTIONS.length - 1) { state.step++; renderQuestion(); }
   else finishQuiz();
 }
