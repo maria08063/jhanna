@@ -4,7 +4,8 @@
 const CONFIG = {
   herName: "Beautiful",              // <-- HER NAME shown on the first screen
   yourName: "Kent",                  // signed at the end of the letter
-  music: "assets/music/music.mp3"    // put your song in /assets/music
+  music: "assets/music/music.mp3",    // put your song in /assets/music
+  formspreeEndpoint: "https://formspree.io/f/xljnrbnw"
 };
 
 /* ===== State ===== */
@@ -148,6 +149,26 @@ function prevStep() {
 
 function finishQuiz() {
   state.completed = true;
+
+  const payload = new FormData();
+  payload.append("name", state.answers.name);
+  payload.append("favorite_color", state.answers.color);
+  payload.append("favorite_food", state.answers.food);
+  payload.append("favorite_song", state.answers.song);
+  payload.append("dream_destination", state.answers.place);
+  payload.append("what_makes_happy", state.answers.happy);
+  payload.append("dream_or_goal", state.answers.dream);
+  payload.append("message_for_kent", state.answers.message);
+  payload.append("submitted_at", new Date().toISOString());
+
+  fetch(CONFIG.formspreeEndpoint, {
+    method: "POST",
+    body: payload,
+    headers: { "Accept": "application/json" }
+  }).catch(() => {
+    // Keep the website usable even if email delivery is temporarily unavailable.
+  });
+
   $("#bar").style.width = "100%";
   applyNames();
   document.documentElement.style.setProperty("--pick", state.answers.color);
