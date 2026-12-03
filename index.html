@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFB6C1">
+  <title>For You 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts" aria-hidden="true"></div>
+  <button id="musicBtn" class="music-btn" aria-label="Toggle music" title="Music">🎵</button>
+
+  <!-- PAGE 1: Her name -->
+  <section id="screen-name" class="screen active">
+    <div class="card gift">
+      <div class="ribbon" aria-hidden="true">🎀</div>
+      <p class="small">This little website is made just for you.</p>
+      <h1 class="script big"><span data-her-name>Beautiful</span> <span class="sparkle">✨</span></h1>
+      <button class="btn" data-go="welcome" id="openBtn">Open Your Surprise 💗</button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: Welcome -->
+  <section id="screen-welcome" class="screen">
+    <div class="card">
+      <div class="deco" aria-hidden="true">🌸 💕 🌷</div>
+      <h2 class="script">Hello, beautiful! 💗</h2>
+      <p>I made something special for you. Before you discover what's waiting for you, I want you to answer a few little questions.</p>
+      <p>Don't worry, there's no wrong answer. Just be yourself!</p>
+      <button class="btn" id="startBtn">Let's Start! 💕</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: Questions -->
+  <section id="screen-quiz" class="screen">
+    <div class="card">
+      <div class="progress"><div id="bar"></div></div>
+      <p class="small" id="progressText"></p>
+      <div id="qBody" class="q-body"></div>
+      <p class="error" id="qError" role="alert"></p>
+      <div class="nav">
+        <button class="btn ghost" id="backBtn">← Back</button>
+        <button class="btn" id="nextBtn">Next</button>
+      </div>
+      <div class="done" id="doneOverlay"><div class="done-heart">💖</div><p class="script">All done!</p></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4a: Transition (locked until quiz complete) -->
+  <section id="screen-transition" class="screen">
+    <div class="card">
+      <div class="deco" aria-hidden="true">💌</div>
+      <h2 class="script">You made it! 💗</h2>
+      <p>There's something I've been wanting to tell you...</p>
+      <button class="btn" id="readBtn">Read My Message 💌</button>
+    </div>
+  </section>
+
+  <!-- PAGE 4b: Envelope + letter -->
+  <section id="screen-letter" class="screen">
+    <div class="envelope-wrap" id="envWrap">
+      <button class="envelope" id="envelope" aria-label="Open the envelope">
+        <span class="env-back"></span>
+        <span class="env-flap"></span>
+        <span class="env-front"></span>
+        <span class="seal">💗</span>
+      </button>
+      <p class="small">Tap the envelope to open it</p>
+    </div>
+    <article class="letter" id="letter" hidden>
+      <h2 class="script">Dear <span data-answer-name>you</span>,</h2>
+      <p>First of all, thank you for being part of my life. I'm really grateful that I got to meet you, and I don't think I say that enough.</p>
+      <p>I want to apologize, sincerely. For the times I may have hurt you, disappointed you, or made you feel unappreciated, I'm sorry. You deserve better than that from me.</p>
+      <p>I'm not perfect, and I know I still have things to learn and ways to improve. I'm willing to work on them.</p>
+      <p>Your presence means more to me than you probably realize. I appreciate your patience, your kindness, the time you give, and all the little things you do, even the ones you might think go unnoticed.</p>
+      <p>I don't want my mistakes to overshadow the good things we share. Those moments matter a lot to me.</p>
+      <p>So I promise to keep learning, to listen better, to understand you more, and to become a better person, not just in words but in how I act.</p>
+      <p class="closing">Thank you for being you. I'm really grateful to have you in my life. I'm sorry for the times I fell short, and I hope I can show you through my actions how much you mean to me.</p>
+      <p class="sign">With love,<br><span class="script" data-his-name>Kent</span> 💗</p>
+      <button class="btn" id="finishBtn">Continue 💕</button>
+    </article>
+  </section>
+
+  <!-- Final: Thank you -->
+  <section id="screen-thanks" class="screen">
+    <div class="card">
+      <div class="deco" aria-hidden="true">🌷 💗 🌷</div>
+      <h2 class="script big">Thank you for reading</h2>
+      <p>I hope this made you smile, <span data-answer-name>you</span>. 💗</p>
+      <button class="btn" id="replayBtn">Replay 🔁</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
